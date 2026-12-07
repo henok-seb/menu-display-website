@@ -1,0 +1,57 @@
+{
+  "common": {
+    "appName": "ቢስትሮፍሎው",
+    "loading": "በመጫን ላይ...",
+    "error": "ስህተት ተፈጥሯል",
+    "retry": "እንደገና ይሞክሩ",
+    "save": "አስቀምጥ",
+    "cancel": "ሰርዝ",
+    "close": "ዝጋ",
+    "search": "ምግብ ወይም መጠጥ ይፈልጉ...",
+    "food": "ምግቦች",
+    "drinks": "መጠጦች",
+    "all": "ሁሉም",
+    "popular": "ተወዳጅ",
+    "chefSpecial": "የሼፍ ልዩ",
+    "new": "አዲስ",
+    "soldOut": "አልቋል",
+    "add": "ጨምር",
+    "added": "ተጨምሯል"
+  },
+  "customer": {
+    "table": "ጠረጴዛ",
+    "noTableDetected": "ምናሌውን ብቻ ለማየት (ለማዘዝ የጠረጴዛ QR ይቃኙ)",
+    "callWaiter": "አስተናጋጅ ጥራ",
+    "requestBill": "ሂሳብ ጠይቅ",
+    "waiterNotified": "አስተናጋጅ ወደ ጠረጴዛዎ ተጠርቷል።",
+    "billRequested": "የሂሳብ ጥያቄዎ ተልኳል።",
+    "popularRightNow": "በአሁኑ ጊዜ ተወዳጅ",
+    "recommendedWith": "ከዚህ ጋር የሚሄድ",
+    "nutrition": "የምግብ ይዘት እና ዝርዝር",
+    "allergens": "አለርጂ ሊያስከትሉ የሚችሉ",
+    "customization": "ምርጫዎች",
+    "specialInstructions": "ልዩ ትዕዛዝ (ለምሳሌ፡ ሽንኩርት አይጨመር)",
+    "placeOrder": "ትዕዛዝ ላክ",
+    "placingOrder": "ትዕዛዝ በመላክ ላይ...",
+    "subtotal": "ንዑስ ድምር",
+    "tax": "ታክስ",
+    "serviceCharge": "የአገልግሎት ክፍያ",
+    "total": "ጠቅላላ ድምር",
+    "orderStatus": {
+      "new": "ደርሷል",
+      "accepted": "ተቀባይነት አግኝቷል",
+      "preparing": "በመዘጋጀት ላይ",
+      "ready": "ዝግጁ ነው",
+      "served": "ቀርቧል",
+      "completed": "ተጠናቋል",
+      "cancelled": "ተሰርዟል"
+    }
+  },
+  "auth": {
+    "signIn": "የሰራተኞች መግቢያ",
+    "signOut": "ውጣ",
+    "email": "ኢሜይል",
+    "password": "የይለፍ ቃል",
+    "welcomeBack": "እንኳን በደህና መጡ"
+  }
+}

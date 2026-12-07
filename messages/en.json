@@ -1,0 +1,57 @@
+{
+  "common": {
+    "appName": "BistroFlow",
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Try again",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "search": "Search menu...",
+    "food": "Food",
+    "drinks": "Drinks",
+    "all": "All",
+    "popular": "Popular",
+    "chefSpecial": "Chef's Special",
+    "new": "New",
+    "soldOut": "Sold Out",
+    "add": "Add",
+    "added": "Added"
+  },
+  "customer": {
+    "table": "Table",
+    "noTableDetected": "Browse-only mode (scan a table QR to order)",
+    "callWaiter": "Call Waiter",
+    "requestBill": "Request Bill",
+    "waiterNotified": "A waiter has been notified for your table.",
+    "billRequested": "Your bill request has been sent.",
+    "popularRightNow": "Popular right now",
+    "recommendedWith": "Recommended with this",
+    "nutrition": "Nutrition & Details",
+    "allergens": "Allergens",
+    "customization": "Customize",
+    "specialInstructions": "Special instructions (e.g. no onions)",
+    "placeOrder": "Place Order",
+    "placingOrder": "Sending order...",
+    "subtotal": "Subtotal",
+    "tax": "Tax",
+    "serviceCharge": "Service Charge",
+    "total": "Total",
+    "orderStatus": {
+      "new": "Received",
+      "accepted": "Accepted",
+      "preparing": "Preparing",
+      "ready": "Ready",
+      "served": "Served",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    }
+  },
+  "auth": {
+    "signIn": "Staff Sign In",
+    "signOut": "Sign Out",
+    "email": "Email",
+    "password": "Password",
+    "welcomeBack": "Welcome back to BistroFlow"
+  }
+}
