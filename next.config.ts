@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
         hostname: "**.supabase.in",
       },
     ],
+    // the all is done for to keep consistent
   },
 };
 
