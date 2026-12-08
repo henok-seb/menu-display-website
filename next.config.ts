@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "**.supabase.co",
       },
+      // the all is done for to keep consistent
       {
         protocol: "https",
         hostname: "**.supabase.in",
