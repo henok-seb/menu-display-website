@@ -14,7 +14,7 @@ import {
   Wine,
 } from "lucide-react";
 import { formatCurrency, getLocalizedText } from "@/lib/utils";
-import { useCartStore } from "@/store/cart-store";
+import { EMPTY_CART, useCartStore } from "@/store/cart-store";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -56,9 +56,8 @@ export function CustomerMenuClient({
   const [sessionToken, setSessionToken] = React.useState<string | null>(null);
   const [sessionOrders, setSessionOrders] = React.useState<Order[]>([]);
 
-  const cartLines = useCartStore(
-    (s) => s.itemsBySlug[restaurant.slug] ?? []
-  );
+  const cartLines =
+    useCartStore((s) => s.itemsBySlug[restaurant.slug]) ?? EMPTY_CART;
   const addItem = useCartStore((s) => s.addItem);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
 

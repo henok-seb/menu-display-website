@@ -73,17 +73,21 @@ export async function loadMenuBundleBySlug(
   if (!restaurant) return null;
 
   let detectedTable: LoadedMenuBundle["detectedTable"] = null;
-  if (options.tableToken) {
-    const admin = createAdminSupabaseClient();
-    const { data: tableRow } = await admin
-      .from("tables")
-      .select("id, table_number, label, zone")
-      .eq("restaurant_id", restaurant.id)
-      .eq("qr_token", options.tableToken)
-      .eq("is_active", true)
-      .maybeSingle();
-    if (tableRow) {
-      detectedTable = tableRow;
+  if (options.tableToken && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const admin = createAdminSupabaseClient();
+      const { data: tableRow } = await admin
+        .from("tables")
+        .select("id, table_number, label, zone")
+        .eq("restaurant_id", restaurant.id)
+        .eq("qr_token", options.tableToken)
+        .eq("is_active", true)
+        .maybeSingle();
+      if (tableRow) {
+        detectedTable = tableRow;
+      }
+    } catch {
+      // Service role key missing or invalid; degrade gracefully to browse mode.
     }
   }
 

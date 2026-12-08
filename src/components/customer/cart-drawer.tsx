@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Loader2, Minus, Plus, Trash2, WifiOff, X } from "lucide-react";
 import { formatCurrency, getLocalizedText } from "@/lib/utils";
-import { useCartStore } from "@/store/cart-store";
+import { EMPTY_CART, useCartStore } from "@/store/cart-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { Order, PaymentMethod, Restaurant } from "@/types/database";
@@ -29,10 +29,10 @@ export function CartDrawer({
   sessionToken,
   onOrderSuccess,
 }: CartDrawerProps) {
-  const lines = useCartStore((s) => s.itemsBySlug[restaurant.slug] ?? []);
-  const customerNotes = useCartStore(
-    (s) => s.customerNotesBySlug[restaurant.slug] ?? ""
-  );
+  const lines =
+    useCartStore((s) => s.itemsBySlug[restaurant.slug]) ?? EMPTY_CART;
+  const customerNotes =
+    useCartStore((s) => s.customerNotesBySlug[restaurant.slug]) ?? "";
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeLine = useCartStore((s) => s.removeLine);
   const setCustomerNotes = useCartStore((s) => s.setCustomerNotes);
@@ -44,7 +44,7 @@ export function CartDrawer({
   const [submitting, setSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [queuedOffline, setQueuedOffline] = React.useState(false);
-  const idempotencyKeyRef = React.useRef<string>(crypto.randomUUID());
+  const idempotencyKeyRef = React.useRef<string>("");
 
   React.useEffect(() => {
     idempotencyKeyRef.current = crypto.randomUUID();
@@ -80,7 +80,7 @@ export function CartDrawer({
       restaurant_slug: restaurant.slug,
       table_token: tableToken,
       session_token: sessionToken,
-      idempotency_key: idempotencyKeyRef.current,
+      idempotency_key: idempotencyKeyRef.current || crypto.randomUUID(),
       customer_notes: customerNotes.trim(),
       payment_method: paymentMethod,
       items: lines.map((l) => ({

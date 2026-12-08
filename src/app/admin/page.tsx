@@ -79,8 +79,9 @@ export default async function AdminIndexPage({
             <CardHeader>
               <CardTitle>No Restaurant Assigned</CardTitle>
               <CardDescription>
-                Your account is authenticated, but it has not been linked to a
-                restaurant in <code>restaurant_members</code> yet.
+                Your account is authenticated (User ID: <code>{auth.user.id}</code>),
+                but it has not been linked to a restaurant in{" "}
+                <code>restaurant_members</code> yet.
               </CardDescription>
             </CardHeader>
           </Card>

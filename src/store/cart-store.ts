@@ -16,6 +16,8 @@ export interface CartLine {
   notes: string;
 }
 
+export const EMPTY_CART: CartLine[] = [];
+
 interface CartState {
   itemsBySlug: Record<string, CartLine[]>;
   customerNotesBySlug: Record<string, string>;

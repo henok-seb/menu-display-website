@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import {
+  createAdminSupabaseClient,
   createServerSupabaseClient,
   isSupabaseConfigured,
 } from "@/lib/supabase/server";
@@ -40,13 +41,25 @@ export async function getAuthContext(): Promise<AuthContext | null> {
     return null;
   }
 
+  let dbClient = supabase;
+  try {
+    if (
+      process.env.SUPABASE_SERVICE_ROLE_KEY &&
+      !process.env.SUPABASE_SERVICE_ROLE_KEY.includes("your-service-role-key")
+    ) {
+      dbClient = createAdminSupabaseClient();
+    }
+  } catch {
+    // Fall back to user-scoped client
+  }
+
   const [{ data: adminRow }, { data: memberRows }] = await Promise.all([
-    supabase
+    dbClient
       .from("platform_admins")
       .select("user_id")
       .eq("user_id", user.id)
       .maybeSingle(),
-    supabase
+    dbClient
       .from("restaurant_members")
       .select(
         "id, restaurant_id, role, display_name, restaurant:restaurants(id, slug, name, logo_url, brand_color, currency, subscription_status)"
@@ -94,8 +107,19 @@ export async function requireRestaurantAccess(
     redirect(`/login?next=/admin/${slug}`);
   }
 
-  const supabase = await createServerSupabaseClient();
-  const { data: restaurant } = await supabase
+  let dbClient = await createServerSupabaseClient();
+  try {
+    if (
+      process.env.SUPABASE_SERVICE_ROLE_KEY &&
+      !process.env.SUPABASE_SERVICE_ROLE_KEY.includes("your-service-role-key")
+    ) {
+      dbClient = createAdminSupabaseClient();
+    }
+  } catch {
+    // Fall back to user-scoped client
+  }
+
+  const { data: restaurant } = await dbClient
     .from("restaurants")
     .select("*")
     .eq("slug", slug)
