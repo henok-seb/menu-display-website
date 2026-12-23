@@ -292,8 +292,8 @@ export function CustomerMenuClient({
                 ) : (
                   <p className="text-[11px] text-muted-foreground truncate">
                     {locale === "am"
-                      ? "ምናሌ ብቻ (ለማዘዝ QR ይቃኙ)"
-                      : "Browse mode · Scan table QR to order"}
+                      ? "ምናሌ (ለማዘዝ የጠረጴዛ QR ይቃኙ)"
+                      : "Viewing menu · Scan table QR to order"}
                   </p>
                 )}
               </div>
@@ -352,22 +352,18 @@ export function CustomerMenuClient({
               <button
                 type="button"
                 onClick={() => handleQuickServiceRequest("call_waiter")}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-card px-2.5 text-xs font-semibold hover:bg-muted active:scale-95"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold hover:bg-muted active:scale-95"
               >
                 <BellRing className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
-                <span className="hidden xs:inline">
-                  {locale === "am" ? "አስተናጋጅ" : "Waiter"}
-                </span>
+                <span>{locale === "am" ? "አስተናጋጅ" : "Waiter"}</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickServiceRequest("request_bill")}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-border bg-card px-2.5 text-xs font-semibold hover:bg-muted active:scale-95"
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-border bg-card px-3 text-xs font-semibold hover:bg-muted active:scale-95"
               >
                 <Receipt className="h-3.5 w-3.5 text-[var(--brand-primary)]" />
-                <span className="hidden xs:inline">
-                  {locale === "am" ? "ሂሳብ" : "Bill"}
-                </span>
+                <span>{locale === "am" ? "ሂሳብ" : "Bill"}</span>
               </button>
             </div>
           </div>

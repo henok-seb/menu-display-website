@@ -122,10 +122,10 @@ function LoginFormContent() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Staff & Owner Sign In</CardTitle>
+            <CardTitle>Staff &amp; Owner Sign In</CardTitle>
             <CardDescription>
-              Access your live orders board, menu studio, table QR generator, and
-              analytics.
+              Sign in to manage live orders, update your menu, and print table QR
+              codes.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -231,7 +231,7 @@ function LoginFormContent() {
       </main>
 
       <footer className="mx-auto w-full max-w-md text-center text-xs text-muted-foreground">
-        Protected by Supabase Auth &amp; PostgreSQL Row Level Security
+        Secure staff access for your venue
       </footer>
     </div>
   );
